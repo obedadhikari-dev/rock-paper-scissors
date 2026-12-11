@@ -6,6 +6,30 @@
   padding: 0;
 }
 
+:root {
+  /* colors */
+  --primary-color-first: #cfeae0;
+  --primary-color-second: #5b91a3;
+  --secondary-color-first: #2f4a63;
+  --secondary-color-second: #131b2b;
+
+  /*sizes*/
+  --big-card--width: 20rem;
+  --big-card-height: 15rem;
+}
+
+body {
+  background-color: var(--primary-color-first);
+}
+
+.playground {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100dvh;
+  border: 2px solid black;
+}
 .score {
   display: flex;
   justify-content: space-around;
@@ -15,11 +39,19 @@
   height: 6rem;
   width: 100%;
   font-weight: 800;
+  color: var(--secondary-color-second);
 }
 
 .points {
   display: block;
-  color: rgb(36, 2, 95);
+  color: var(--secondary-color-first);
   text-align: center;
   font-size: 2rem;
+}
+
+.game-ui {
+  margin-top: 6rem;
+  height: var(--big-card-height);
+  width: var(--big-card--width);
+  border: 2px solid black;
 }
