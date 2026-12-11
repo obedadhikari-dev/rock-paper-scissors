@@ -16,6 +16,11 @@
   /*sizes*/
   --big-card--width: 20rem;
   --big-card-height: 15rem;
+  --small-card-width: 8.5rem;
+  --small-card-height: 10rem;
+
+  /*font*/
+  --fonttype-one: "Share Tech", sans-serif;
 }
 
 body {
@@ -34,7 +39,7 @@ body {
   display: flex;
   justify-content: space-around;
   align-items: flex-end;
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: var(--fonttype-one);
   font-size: 1.2rem;
   height: 6rem;
   width: 100%;
@@ -49,9 +54,46 @@ body {
   font-size: 2rem;
 }
 
-.game-ui {
+.game-choices {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
   margin-top: 6rem;
   height: var(--big-card-height);
   width: var(--big-card--width);
   border: 2px solid black;
+}
+
+.choice-ui {
+  height: 10.5rem;
+  width: 18rem;
+  border: 2px black dotted;
+  display: flex;
+  justify-content: space-evenly;
+
+  .span {
+    display: block;
+  }
+}
+
+.choice-ui-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px dotted black;
+  height: var(--small-card-height);
+  width: var(--small-card-width);
+  font-family: var(--fonttype-one);
+}
+
+.choice-text {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 2rem;
+  padding-left: 2rem;
+  width: 18rem;
+}
+.choice-text-container {
+  border: 2px dotted pink;
 }
