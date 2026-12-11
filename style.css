@@ -8,10 +8,10 @@
 
 :root {
   /* colors */
-  --primary-color-first: #cfeae0;
-  --primary-color-second: #5b91a3;
-  --secondary-color-first: #2f4a63;
-  --secondary-color-second: #131b2b;
+  --primary-color-first: #ebebd8;
+  --primary-color-second: #9ba685;
+  --secondary-color-first: #637545;
+  --secondary-color-second: #455230;
 
   /*sizes*/
   --big-card--width: 20rem;
@@ -63,12 +63,13 @@ body {
   height: var(--big-card-height);
   width: var(--big-card--width);
   border: 2px solid black;
+  border-radius: 1.5rem;
+  background-color: var(--primary-color-second);
 }
 
 .choice-ui {
   height: 10.5rem;
   width: 18rem;
-  border: 2px black dotted;
   display: flex;
   justify-content: space-evenly;
 
@@ -94,6 +95,41 @@ body {
   padding-left: 2rem;
   width: 18rem;
 }
-.choice-text-container {
-  border: 2px dotted pink;
+
+.user-select {
+  border-radius: 1.5rem;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 6rem;
+  width: var(--big-card--width);
+  margin-top: 2.5rem;
+}
+
+.select-rps {
+  height: 5rem;
+  width: 5rem;
+  border: none;
+  background: none;
+  appearance: none;
+  background-color: var(--primary-color-second);
+  border-radius: 40%;
+}
+
+.select-rps:active {
+  transform: scale(1.05);
+}
+
+.replay-game {
+  height: 3rem;
+  width: 3rem;
+  background-color: #455230;
+  border: #455230 2px solid;
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+}
+
+.replay-game:active {
+  transform: translateY(-0.2rem);
 }
