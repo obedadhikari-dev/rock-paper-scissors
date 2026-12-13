@@ -8,8 +8,8 @@ let displayUserChoice = document.querySelector(".user-choice");
 let gameStatus = document.querySelector(".game-status");
 let userScore = 0;
 let computerScore = 0;
-let gameState = "";
-
+let gameState = null;
+let isCountingDown = false;
 function getComputerChoice() {
   const choice = Math.floor(Math.random() * 3);
   if (choice === 0) {
@@ -71,7 +71,6 @@ function playGame(user_choice) {
   console.log(gameState);
 
   playRound(computer_choice, user_choice);
-  gameStatus.innerHTML = gameState;
 }
 
 function liveScoreCalc(yourScore, oppScore) {
@@ -93,12 +92,32 @@ function liveScoreCalc(yourScore, oppScore) {
   }
 }
 
+function startCountdown(whenDone) {
+  if (isCountingDown) return;
+  isCountingDown = true;
+
+  let count = 3;
+  gameStatus.innerHTML = count;
+
+  const timer = setInterval(() => {
+    count--;
+
+    if (count >= 0) {
+      gameStatus.innerHTML = count;
+    } else {
+      clearInterval(timer);
+      isCountingDown = false;
+      whenDone();
+    }
+  }, 500);
+}
+
 rpsChoice.forEach((btn) => {
   btn.addEventListener("click", () => {
     const userChoice = btn.dataset.choice;
-    setTimeout(() => {
+    startCountdown(() => {
       playGame(userChoice);
       liveScoreCalc(userScore, computerScore);
-    }, 1500);
+    });
   });
 });
