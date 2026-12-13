@@ -43,28 +43,19 @@ function playGame(user_choice) {
 
   function playRound(computer_choice, user_choice) {
     if (computer_choice === "rock" && user_choice == "scissor") {
-      gameState = "Lost";
       computerScore++;
     } else if (computer_choice === "scissor" && user_choice == "paper") {
-      gameState = "Lost";
       computerScore++;
     } else if (computer_choice === "paper" && user_choice == "rock") {
-      gameState = "Lost";
       computerScore++;
     } else if (computer_choice === "scissor" && user_choice == "rock") {
-      gameState = "Win";
       userScore++;
     } else if (computer_choice === "paper" && user_choice == "scissor") {
-      gameState = "Win";
       userScore++;
     } else if (computer_choice === "rock" && user_choice == "paper") {
-      gameState = "Win";
       userScore++;
-    } else {
-      gameState = "Draw";
     }
   }
-  console.log(gameState);
 
   playRound(computer_choice, user_choice);
 }
@@ -76,7 +67,6 @@ function liveScoreCalc(yourScore, oppScore) {
   computerScoreUi.innerHTML = oppScore;
 
   if (oppScore === 5) {
-    console.log("Lost");
     resultMsg.textContent = "Try Again :( !!";
     scoreModal.showModal();
     finalScore.textContent = oppScore + " - " + yourScore;
@@ -86,7 +76,7 @@ function liveScoreCalc(yourScore, oppScore) {
   } else if (yourScore === 5) {
     resultMsg.textContent = "Yayyyy Congrats :) !!";
     scoreModal.showModal();
-    console.log("Won");
+
     finalScore.textContent = oppScore + " - " + yourScore;
     userScore = 0;
     computerScore = 0;
