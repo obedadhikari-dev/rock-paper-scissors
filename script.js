@@ -1,4 +1,8 @@
 const rpsChoice = document.querySelectorAll(".select-rps");
+const scoreModal = document.querySelector("#scoreResult");
+let resultMsg = document.querySelector("#result-message");
+let finalScore = document.querySelector("#final-score");
+let playAgain = document.querySelector(".restart-btn");
 let computerChoiceUi = document.querySelector(".computer-ui-choice");
 let userChoiceUi = document.querySelector(".user-ui-choice");
 let computerScoreUi = document.querySelector(".computer-score");
@@ -6,10 +10,18 @@ let userScoreUi = document.querySelector(".user-score");
 let displayCompChoice = document.querySelector(".computer-choice");
 let displayUserChoice = document.querySelector(".user-choice");
 let gameStatus = document.querySelector(".game-status");
+
 let userScore = 0;
 let computerScore = 0;
 let gameState = null;
 let isCountingDown = false;
+
+playAgain.addEventListener("click", () => {
+  scoreModal.close();
+  userScoreUi.innerHTML = 0;
+  computerScoreUi.innerHTML = 0;
+});
+
 function getComputerChoice() {
   const choice = Math.floor(Math.random() * 3);
   if (choice === 0) {
@@ -28,22 +40,6 @@ function playGame(user_choice) {
   userChoiceUi.innerHTML = `<img src="${user_choice}.svg">`;
   displayCompChoice.innerHTML = computer_choice.toUpperCase();
   displayUserChoice.innerHTML = user_choice.toUpperCase();
-
-  if (user_choice === null) {
-    return;
-  } else {
-    user_choice = user_choice.trim().toLowerCase();
-  }
-  if (
-    user_choice !== "rock" &&
-    user_choice !== "paper" &&
-    user_choice !== "scissor"
-  ) {
-    console.log("Invalid choice! Please enter rock, paper, or scissor.");
-  }
-
-  console.log("You choose: " + user_choice);
-  console.log("Computer choose: " + computer_choice);
 
   function playRound(computer_choice, user_choice) {
     if (computer_choice === "rock" && user_choice == "scissor") {
@@ -81,14 +77,20 @@ function liveScoreCalc(yourScore, oppScore) {
 
   if (oppScore === 5) {
     console.log("Lost");
+    resultMsg.textContent = "Try Again :( !!";
+    scoreModal.showModal();
+    finalScore.textContent = oppScore + " - " + yourScore;
     userScore = 0;
     computerScore = 0;
-    liveScoreCalc(userScore, computerScore);
+    liveScoreCalc(yourScore, oppScore);
   } else if (yourScore === 5) {
+    resultMsg.textContent = "Yayyyy Congrats :) !!";
+    scoreModal.showModal();
     console.log("Won");
+    finalScore.textContent = oppScore + " - " + yourScore;
     userScore = 0;
     computerScore = 0;
-    liveScoreCalc(userScore, computerScore);
+    liveScoreCalc(yourScore, oppScore);
   }
 }
 

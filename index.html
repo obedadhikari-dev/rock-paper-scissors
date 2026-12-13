@@ -13,7 +13,6 @@
     />
   </head>
   <body>
-    <dialog id="scoreResult" class="modal" open><h1>hello</h1></dialog>
     <div class="playground">
       <div class="score">
         <p>
@@ -22,6 +21,12 @@
         </p>
         <p>USER <br /><span class="user-score points">0</span></p>
       </div>
+
+      <dialog id="scoreResult" class="modal">
+        <h2 id="result-message">Yayyyyy You Won!</h2>
+        <p id="final-score">0 - 0</p>
+        <button id="play-again-btn" class="restart-btn">Play Again</button>
+      </dialog>
 
       <div class="game-choices">
         <div class="choice-ui">
