@@ -8,10 +8,10 @@
 
 :root {
   /* colors */
-  --primary-color-first: #ebebd8;
-  --primary-color-second: #9ba685;
-  --secondary-color-first: #637545;
-  --secondary-color-second: #455230;
+  --primary-color-first: #606c38;
+  --primary-color-second: #bb9457;
+  --secondary-color-first: #432818;
+  --secondary-color-second: #283618;
 
   /*sizes*/
   --big-card--width: 20rem;
@@ -26,14 +26,17 @@
 body {
   background-color: var(--primary-color-first);
 }
-
+.welcomeDialog {
+  height: 100px;
+  width: 100px;
+  margin: auto;
+}
 .playground {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   height: 100dvh;
-  border: 2px solid black;
 }
 .score {
   display: flex;
@@ -49,7 +52,7 @@ body {
 
 .points {
   display: block;
-  color: var(--secondary-color-first);
+  color: var(--primary-color-second);
   text-align: center;
   font-size: 2rem;
 }
@@ -83,7 +86,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: inset 0 4px 8px var(--secondary-color-second);
+  border-radius: 2px;
+  box-shadow: inset 0 4px 8px var(--secondary-color-first);
   height: var(--small-card-height);
   width: var(--small-card-width);
   font-family: var(--fonttype-one);

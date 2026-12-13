@@ -74,17 +74,31 @@ function playGame(user_choice) {
   gameStatus.innerHTML = gameState;
 }
 
-function liveScoreCalc(userScore, computerScore) {
-  console.log("Your Score: " + userScore);
-  userScoreUi.innerHTML = userScore;
-  console.log("Computer Score: " + computerScore);
-  computerScoreUi.innerHTML = computerScore;
+function liveScoreCalc(yourScore, oppScore) {
+  console.log("Your Score: " + yourScore);
+  userScoreUi.innerHTML = yourScore;
+  console.log("Computer Score: " + oppScore);
+  computerScoreUi.innerHTML = oppScore;
+
+  if (oppScore === 5) {
+    console.log("Lost");
+    userScore = 0;
+    computerScore = 0;
+    liveScoreCalc(userScore, computerScore);
+  } else if (yourScore === 5) {
+    console.log("Won");
+    userScore = 0;
+    computerScore = 0;
+    liveScoreCalc(userScore, computerScore);
+  }
 }
 
 rpsChoice.forEach((btn) => {
   btn.addEventListener("click", () => {
     const userChoice = btn.dataset.choice;
-    playGame(userChoice);
-    liveScoreCalc(userScore, computerScore);
+    setTimeout(() => {
+      playGame(userChoice);
+      liveScoreCalc(userScore, computerScore);
+    }, 1500);
   });
 });
