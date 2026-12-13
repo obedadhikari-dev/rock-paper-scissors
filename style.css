@@ -62,7 +62,8 @@ body {
   margin-top: 6rem;
   height: var(--big-card-height);
   width: var(--big-card--width);
-  border: 2px solid black;
+  border: 2px solid var(--primary-color-second);
+  box-shadow: 0 4px 12px 0 var(--secondary-color-second);
   border-radius: 1.5rem;
   background-color: var(--primary-color-second);
 }
@@ -82,7 +83,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 2px dotted black;
+  box-shadow: inset 0 4px 8px var(--secondary-color-second);
   height: var(--small-card-height);
   width: var(--small-card-width);
   font-family: var(--fonttype-one);
@@ -90,10 +91,20 @@ body {
 
 .choice-text {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-evenly;
   padding-right: 2rem;
   padding-left: 2rem;
   width: 18rem;
+}
+
+.choice-text-container {
+  width: 33.3%;
+  text-align: center;
+}
+
+.game-status {
+  border-right: 2px dotted var(--secondary-color-second);
+  border-left: 2px dotted var(--secondary-color-second);
 }
 
 .user-select {
@@ -110,10 +121,11 @@ body {
   height: 5rem;
   width: 5rem;
   border: none;
+  border-radius: 40%;
   background: none;
   appearance: none;
   background-color: var(--primary-color-second);
-  border-radius: 40%;
+  box-shadow: 0 4px 12px 0 var(--secondary-color-second);
 }
 
 .select-rps:active {

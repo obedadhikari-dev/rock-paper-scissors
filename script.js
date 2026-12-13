@@ -3,8 +3,12 @@ let computerChoiceUi = document.querySelector(".computer-ui-choice");
 let userChoiceUi = document.querySelector(".user-ui-choice");
 let computerScoreUi = document.querySelector(".computer-score");
 let userScoreUi = document.querySelector(".user-score");
+let displayCompChoice = document.querySelector(".computer-choice");
+let displayUserChoice = document.querySelector(".user-choice");
+let gameStatus = document.querySelector(".game-status");
 let userScore = 0;
 let computerScore = 0;
+let gameState = "";
 
 function getComputerChoice() {
   const choice = Math.floor(Math.random() * 3);
@@ -22,6 +26,8 @@ function playGame(user_choice) {
 
   computerChoiceUi.innerHTML = `<img src="${computer_choice}.svg">`;
   userChoiceUi.innerHTML = `<img src="${user_choice}.svg">`;
+  displayCompChoice.innerHTML = computer_choice.toUpperCase();
+  displayUserChoice.innerHTML = user_choice.toUpperCase();
 
   if (user_choice === null) {
     return;
@@ -41,28 +47,31 @@ function playGame(user_choice) {
 
   function playRound(computer_choice, user_choice) {
     if (computer_choice === "rock" && user_choice == "scissor") {
-      console.log("Round Lost!");
+      gameState = "Lost";
       computerScore++;
     } else if (computer_choice === "scissor" && user_choice == "paper") {
-      console.log("Round Lost!");
+      gameState = "Lost";
       computerScore++;
     } else if (computer_choice === "paper" && user_choice == "rock") {
-      console.log("Round Lost!");
+      gameState = "Lost";
       computerScore++;
     } else if (computer_choice === "scissor" && user_choice == "rock") {
-      console.log("Round Won!");
+      gameState = "Win";
       userScore++;
     } else if (computer_choice === "paper" && user_choice == "scissor") {
-      console.log("Round Won!");
+      gameState = "Win";
       userScore++;
     } else if (computer_choice === "rock" && user_choice == "paper") {
-      console.log("Round Won!");
+      gameState = "Win";
       userScore++;
     } else {
-      console.log("Similar Choices, Try Again");
+      gameState = "Draw";
     }
   }
+  console.log(gameState);
+
   playRound(computer_choice, user_choice);
+  gameStatus.innerHTML = gameState;
 }
 
 function liveScoreCalc(userScore, computerScore) {
