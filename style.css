@@ -9,8 +9,11 @@
 :root {
   /* colors */
   --primary-color-first: #606c38;
+
   --primary-color-second: #bb9457;
+
   --secondary-color-first: #432818;
+
   --secondary-color-second: #283618;
 
   /*sizes*/
@@ -19,10 +22,15 @@
   --small-card-width: 8.5rem;
   --small-card-height: 10rem;
 
-  --big-card--width-desktop: 26rem;
-  --big-card-height-desktop: 20rem;
-  --small-card-width-desktop: 11rem;
-  --small-card-height-desktop: 15rem;
+  --big-card--width-tablet: 25rem;
+  --big-card-height-tablet: 20rem;
+  --small-card-width-tablet: 8.5rem;
+  --small-card-height-tablet: 8.5rem;
+
+  --big-card--width-desktop: 40rem;
+  --big-card-height-desktop: 30rem;
+  --small-card-width-desktop: 15.5rem;
+  --small-card-height-desktop: 13.5rem;
 
   /*font*/
   --fonttype-one: "Share Tech", sans-serif;
@@ -120,6 +128,7 @@ body {
   width: 18rem;
   display: flex;
   justify-content: space-evenly;
+  align-items: center;
 
   .span {
     display: block;
@@ -193,19 +202,60 @@ body {
 .replay-game:active {
   transform: translateY(-0.2rem);
 }
-
 @media (min-width: 64rem) {
+  .score {
+    font-size: 1rem;
+    height: 5.5rem;
+  }
+  .game-choices {
+    height: var(--big-card-height-tablet);
+    width: var(--big-card--width-tablet);
+    margin-top: 3.5rem;
+  }
+
+  .choice-ui {
+    height: 10rem;
+    width: 20rem;
+  }
+
+  .choice-ui-container {
+    width: var(--small-card-width-tablet);
+    height: var(--small-card-height-tablet);
+    border-radius: 0.2rem;
+  }
+}
+@media (min-width: 96rem) {
+  .score {
+    font-size: 1.5rem;
+    height: 8rem;
+  }
   .game-choices {
     height: var(--big-card-height-desktop);
     width: var(--big-card--width-desktop);
   }
 
   .choice-ui {
-    height: 10.5rem;
-    width: 24rem;
+    height: 15rem;
+    width: 35rem;
   }
 
   .choice-ui-container {
     width: var(--small-card-width-desktop);
+    height: var(--small-card-height-desktop);
+    border-radius: 0.5rem;
+  }
+
+  .choice-text {
+    font-size: 1.5rem;
+    width: 26rem;
+  }
+  .user-select {
+    height: 8rem;
+    width: var(--big-card--width-desktop);
+    margin-top: 3.5rem;
+  }
+  .select-rps {
+    height: 8rem;
+    width: 8rem;
   }
 }
