@@ -20,7 +20,7 @@
   --small-card-height: 10rem;
 
   --big-card--width-desktop: 26rem;
-  --big-card-height-desktop: 19rem;
+  --big-card-height-desktop: 20rem;
   --small-card-width-desktop: 11rem;
   --small-card-height-desktop: 15rem;
 
@@ -196,38 +196,16 @@ body {
 
 @media (min-width: 64rem) {
   .game-choices {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    margin-top: 6rem;
     height: var(--big-card-height-desktop);
     width: var(--big-card--width-desktop);
-    border: 2px solid var(--primary-color-second);
-    box-shadow: 0 4px 12px 0 var(--secondary-color-second);
-    border-radius: 1.5rem;
-    background-color: var(--primary-color-second);
   }
 
   .choice-ui {
     height: 10.5rem;
     width: 24rem;
-    display: flex;
-    justify-content: space-evenly;
-
-    .span {
-      display: block;
-    }
   }
 
   .choice-ui-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 2px;
-    box-shadow: inset 0 4px 8px var(--secondary-color-first);
-    height: var(--small-card-height);
     width: var(--small-card-width-desktop);
-    font-family: var(--fonttype-one);
   }
 }
