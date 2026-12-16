@@ -48,6 +48,11 @@ body {
   margin: 0;
 }
 
+.infoMessage {
+  font-style: italic;
+  font-size: 1rem;
+}
+
 #scoreResult[open] {
   height: var(--big-card-height);
   width: var(--big-card--width);
@@ -216,6 +221,10 @@ body {
     height: var(--big-card-height-tablet);
     width: var(--big-card--width-tablet);
     margin-top: 3.5rem;
+  }
+
+  .infoMessage {
+    font-size: 1.5rem;
   }
 
   .choice-ui {
